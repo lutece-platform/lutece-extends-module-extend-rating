@@ -1,6 +1,7 @@
 --liquibase formatted sql
 --changeset extend-rating:update_db_extend_rating-1.1.4-1.1.5.sql
 --preconditions onFail:MARK_RAN onError:WARN
+--precondition-sql-check expectedResult:0 SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = database() AND table_name = 'extend_rating' AND column_name = 'score_positifs_votes'
 ALTER TABLE extend_rating ADD COLUMN score_positifs_votes INT default 0 NOT NULL ;
 ALTER TABLE extend_rating ADD COLUMN score_negatives_votes INT default 0 NOT NULL ;
 ALTER TABLE extend_rating MODIFY COLUMN score_value DOUBLE default 0 NOT NULL;

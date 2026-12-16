@@ -1,6 +1,7 @@
 --liquibase formatted sql
 --changeset extend-rating:update_db_extend_rating-1.1.0-1.1.1.sql
 --preconditions onFail:MARK_RAN onError:WARN
+--precondition-sql-check expectedResult:0 SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = database() AND table_name = 'extend_rating_config' AND column_name = 'is_active'
 ALTER TABLE extend_rating_config ADD COLUMN is_active INT DEFAULT 1 NOT NULL;
 ALTER TABLE extend_rating_config ADD COLUMN is_connected INT DEFAULT 0 NOT NULL;
 ALTER TABLE extend_rating_config ADD COLUMN nb_vote_per_user INT DEFAULT 0 NOT NULL;
