@@ -34,7 +34,8 @@
 package fr.paris.lutece.plugins.extend.modules.rating.service;
 
 import fr.paris.lutece.portal.service.security.LuteceUser;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -46,6 +47,7 @@ import java.util.Map;
  */
 public class RatingListenerService
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     /**
      * Constant that represents every extendable resource type
      */
@@ -153,7 +155,7 @@ public class RatingListenerService
         }
         catch ( Exception e )
         {
-            AppLogService.error( e.getMessage( ), e );
+            LOGGER.error( "A listener failed on the cancellation of a rating", e );
         }
     }
     

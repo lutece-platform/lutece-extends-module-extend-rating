@@ -14,7 +14,8 @@ import fr.paris.lutece.plugins.extend.modules.rating.service.security.RatingExce
 import fr.paris.lutece.plugins.extend.modules.rating.util.constants.RatingConstants;
 import fr.paris.lutece.portal.service.i18n.I18nService;
 import fr.paris.lutece.portal.service.security.UserNotSignedException;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.portal.web.l10n.LocaleService;
 
 
@@ -22,6 +23,7 @@ import jakarta.enterprise.inject.spi.CDI;
 
 
 public class  RatingFacadeFactory {
+    private static final Logger LOGGER = LogManager.getLogger( );
 
     private static List<RatingType> _listRatingType = new ArrayList< >();
 
@@ -237,7 +239,7 @@ public class  RatingFacadeFactory {
 		
 		} catch (ReflectiveOperationException | RatingTypeException e) {
 			
-			AppLogService.error(e.getMessage(), e);
+			LOGGER.error( "The rating type {} cannot be created", typeName, e );
 			throw new RatingTypeException( );
 		}	  		
 

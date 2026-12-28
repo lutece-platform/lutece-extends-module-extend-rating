@@ -14,7 +14,8 @@ import fr.paris.lutece.plugins.extend.modules.rating.service.extender.RatingReso
 import fr.paris.lutece.plugins.extend.modules.rating.util.constants.RatingUtils.RatingType;
 import fr.paris.lutece.plugins.extend.service.extender.config.IResourceExtenderConfigService;
 import fr.paris.lutece.portal.service.security.LuteceUser;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.portal.service.util.AppPathService;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -22,6 +23,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 @ApplicationScoped
 @Named ( "extend-rating.ratingValidationService" )
 public class RatingValidationService implements IRatingValidationService {
+    private static final Logger LOGGER = LogManager.getLogger( );
 
 	private static final String PROPERTIES_ERROR_URL="rating.errorUrl";
 
@@ -47,7 +49,7 @@ public class RatingValidationService implements IRatingValidationService {
 		{
 			if (fRatingValue != 1 ) 
 			{
-				AppLogService.error( "The value {} for type SIMPLE_RATING_TYPE of evaluation is not valid", fRatingValue, new RuntimeException(" SIMPLE_RATING_TYPE Exception "));
+				LOGGER.debug( "A rating is refused: its value is not valid for the type SIMPLE_RATING_TYPE" );
 				return getErrorUrl( request );
 			}
 			
@@ -57,7 +59,7 @@ public class RatingValidationService implements IRatingValidationService {
 		{
 			if (fRatingValue <= 0 || fRatingValue > 4 || fRatingValue % 0.5 != 0 ) 
 			{
-				AppLogService.error("The value {} for type STAR_RATING_TYPE of evaluation is not valid", fRatingValue, new RuntimeException(" STAR_RATING_TYPE Exception "));
+				LOGGER.debug( "A rating is refused: its value is not valid for the type STAR_RATING_TYPE" );
 				return getErrorUrl( request );
 			}
 
@@ -67,7 +69,7 @@ public class RatingValidationService implements IRatingValidationService {
 		{
 			if (fRatingValue != 1 && fRatingValue != -1) 
 			{
-				AppLogService.error("The value {} for type THUMB_RATING_TYPE of evaluation is not valid", fRatingValue, new RuntimeException(" THUMB_RATING_TYPE Exception "));
+				LOGGER.debug( "A rating is refused: its value is not valid for the type THUMB_RATING_TYPE" );
 				return getErrorUrl( request );
 			}
 		}

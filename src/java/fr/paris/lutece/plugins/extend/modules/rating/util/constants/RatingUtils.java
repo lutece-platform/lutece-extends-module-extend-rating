@@ -13,9 +13,11 @@ import fr.paris.lutece.plugins.extend.modules.rating.business.StarRating;
 import fr.paris.lutece.plugins.extend.modules.rating.business.ThumbRating;
 
 import fr.paris.lutece.plugins.extend.util.JSONUtils;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class RatingUtils {
+    private static final Logger LOGGER = LogManager.getLogger( );
 	
     public static final String TEMPLATE_SIMPLE_RATING_TYPE = "skin/plugins/extend/modules/rating/extend_rating_simple_type.html";
     public static final String TEMPLATE_STAR_RATING_TYPE =   "skin/plugins/extend/modules/rating/extend_rating_star_type.html";
@@ -88,7 +90,7 @@ public class RatingUtils {
 		            }
 		            else 
 		            {
-		                AppLogService.debug( "No {} found in {}", RatingConstants.JSON_KEY_SHOW, jsonParameters );
+		                LOGGER.debug( "No {} found in the parameters", RatingConstants.JSON_KEY_SHOW );
 		            }
 		        }
 	        }
