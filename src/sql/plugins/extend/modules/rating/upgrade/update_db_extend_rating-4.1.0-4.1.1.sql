@@ -1,9 +1,15 @@
---liquibase formatted sql
+-- liquibase formatted sql
+--
+-- Brings a database of the released 4.1.0 to 4.1.1. These changes were first written in update_db_extend_rating-4.0.2-4.1.0.sql, after
+-- 4.1.0 was built: a database already at 4.1.0 never runs a script whose target is 4.1.0 or below. The guards mark a change that is
+-- already there as ran.
+--
 
--- changeset extend-rating:update_db_extend_rating-4.0.2-4.1.0-rating-v3-table dbms:mariadb,mysql
+-- changeset extend-rating:update_db_extend_rating-4.1.0-4.1.1-rating-v3-table dbms:mariadb,mysql
 -- preconditions onFail:MARK_RAN onError:MARK_RAN
 -- precondition-sql-check expectedResult:1 SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = database() AND table_name = 'extend_rating' AND column_name = 'vote_count'
 -- precondition-sql-check expectedResult:0 SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = database() AND table_name = 'extend_rating_v3'
+-- comment formerly update_db_extend_rating-4.0.2-4.1.0-rating-v3-table
 -- comment: a site whose extend_rating still holds the 2.x totals although it is past 3.0.0 (that upgrade dropped the
 -- vote history without converting the table): the votes are rebuilt from the totals only.
 CREATE TABLE extend_rating_v3 (
@@ -17,16 +23,18 @@ CREATE TABLE extend_rating_v3 (
 	PRIMARY KEY (id_rating)
 );
 
--- changeset extend-rating:update_db_extend_rating-4.0.2-4.1.0-rating-votes-limit dbms:mariadb,mysql
+-- changeset extend-rating:update_db_extend_rating-4.1.0-4.1.1-rating-votes-limit dbms:mariadb,mysql
 -- preconditions onFail:HALT onError:MARK_RAN
 -- precondition-sql-check expectedResult:0 SELECT COUNT(*) FROM extend_rating WHERE vote_count >= 100000
+-- comment formerly update_db_extend_rating-4.0.2-4.1.0-rating-votes-limit
 -- comment: the rebuilding below generates at most 99999 votes per resource; it stops here rather than lose votes.
 SELECT 1 FROM extend_rating WHERE 1 = 0;
 
--- changeset extend-rating:update_db_extend_rating-4.0.2-4.1.0-rating-votes-from-totals dbms:mariadb,mysql
+-- changeset extend-rating:update_db_extend_rating-4.1.0-4.1.1-rating-votes-from-totals dbms:mariadb,mysql
 -- preconditions onFail:MARK_RAN onError:MARK_RAN
 -- precondition-sql-check expectedResult:1 SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = database() AND table_name = 'extend_rating' AND column_name = 'vote_count'
 -- precondition-sql-check expectedResult:1 SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = database() AND table_name = 'extend_rating_v3'
+-- comment formerly update_db_extend_rating-4.0.2-4.1.0-rating-votes-from-totals
 -- comment: extend_rating_v3 holds the votes copied from the history (none when the history was already gone). The
 -- votes a resource counted but its history does not hold are generated, without a user: count and sum of the 2.x
 -- totals are kept (thumbs: likes and dislikes from that sum; other types: each missing vote has their mean value).
@@ -55,10 +63,11 @@ JOIN ( SELECT d1.d + 10 * d2.d + 100 * d3.d + 1000 * d4.d + 10000 * d5.d AS n FR
 DROP TABLE extend_rating_tmp_digits;
 RENAME TABLE extend_rating TO extend_rating_v1_backup, extend_rating_v3 TO extend_rating;
 
--- changeset extend-rating:update_db_extend_rating-4.0.2-4.1.0-rating-v3-table-postgresql dbms:postgresql
+-- changeset extend-rating:update_db_extend_rating-4.1.0-4.1.1-rating-v3-table-postgresql dbms:postgresql
 -- preconditions onFail:MARK_RAN onError:MARK_RAN
 -- precondition-sql-check expectedResult:1 SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'extend_rating' AND column_name = 'vote_count'
 -- precondition-sql-check expectedResult:0 SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'extend_rating_v3'
+-- comment formerly update_db_extend_rating-4.0.2-4.1.0-rating-v3-table-postgresql
 -- comment: a site whose extend_rating still holds the 2.x totals although it is past 3.0.0 (that upgrade dropped the
 -- vote history without converting the table): the votes are rebuilt from the totals only.
 CREATE TABLE extend_rating_v3 (
@@ -72,16 +81,18 @@ CREATE TABLE extend_rating_v3 (
 	PRIMARY KEY (id_rating)
 );
 
--- changeset extend-rating:update_db_extend_rating-4.0.2-4.1.0-rating-votes-limit-postgresql dbms:postgresql
+-- changeset extend-rating:update_db_extend_rating-4.1.0-4.1.1-rating-votes-limit-postgresql dbms:postgresql
 -- preconditions onFail:HALT onError:MARK_RAN
 -- precondition-sql-check expectedResult:0 SELECT COUNT(*) FROM extend_rating WHERE vote_count >= 100000
+-- comment formerly update_db_extend_rating-4.0.2-4.1.0-rating-votes-limit-postgresql
 -- comment: the rebuilding below generates at most 99999 votes per resource; it stops here rather than lose votes.
 SELECT 1 FROM extend_rating WHERE 1 = 0;
 
--- changeset extend-rating:update_db_extend_rating-4.0.2-4.1.0-rating-votes-from-totals-postgresql dbms:postgresql
+-- changeset extend-rating:update_db_extend_rating-4.1.0-4.1.1-rating-votes-from-totals-postgresql dbms:postgresql
 -- preconditions onFail:MARK_RAN onError:MARK_RAN
 -- precondition-sql-check expectedResult:1 SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'extend_rating' AND column_name = 'vote_count'
 -- precondition-sql-check expectedResult:1 SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'extend_rating_v3'
+-- comment formerly update_db_extend_rating-4.0.2-4.1.0-rating-votes-from-totals-postgresql
 -- comment: extend_rating_v3 holds the votes copied from the history (none when the history was already gone). The
 -- votes a resource counted but its history does not hold are generated, without a user: count and sum of the 2.x
 -- totals are kept (thumbs: likes and dislikes from that sum; other types: each missing vote has their mean value).
@@ -111,10 +122,11 @@ DROP TABLE extend_rating_tmp_digits;
 ALTER TABLE extend_rating RENAME TO extend_rating_v1_backup;
 ALTER TABLE extend_rating_v3 RENAME TO extend_rating;
 
--- changeset extend-rating:update_db_extend_rating-4.0.2-4.1.0-rating-names-postgresql dbms:postgresql splitStatements:false
+-- changeset extend-rating:update_db_extend_rating-4.1.0-4.1.1-rating-names-postgresql dbms:postgresql splitStatements:false
 -- preconditions onFail:MARK_RAN onError:MARK_RAN
 -- precondition-sql-check expectedResult:1 SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'extend_rating_v1_backup'
 -- precondition-sql-check expectedResult:1 SELECT COUNT(*) FROM pg_constraint WHERE conname = 'extend_rating_v3_pkey'
+-- comment formerly update_db_extend_rating-4.0.2-4.1.0-rating-names-postgresql
 -- comment: the renamed tables keep the names of their primary key and sequence; they get the names of a fresh install.
 DO $$
 BEGIN

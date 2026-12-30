@@ -1,4 +1,5 @@
 -- liquibase formatted sql
+-- The script update_db_extend_rating-4.0.2-4.1.0.sql named below was renamed update_db_extend_rating-4.1.0-4.1.1.sql (its text here counts in the checksums), so a site already at 4.1.0 runs it too, when it goes to 4.1.1.
 
 --
 -- Pre-execution script of the module (plugin-liquibase >= 2.0.2), run before the version resolution of the main

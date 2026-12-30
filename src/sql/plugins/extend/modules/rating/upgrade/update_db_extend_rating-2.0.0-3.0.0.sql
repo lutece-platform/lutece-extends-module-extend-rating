@@ -1,4 +1,5 @@
 --liquibase formatted sql
+-- The script update_db_extend_rating-4.0.2-4.1.0.sql named below was renamed update_db_extend_rating-4.1.0-4.1.1.sql (its text here counts in the checksums).
 -- changeset extend-rating:update_db_extend_rating-2.0.0-3.0.0-votes-from-history dbms:mariadb,mysql
 -- preconditions onFail:MARK_RAN onError:MARK_RAN
 -- precondition-sql-check expectedResult:1 SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = database() AND table_name = 'extend_rating' AND column_name = 'vote_count'
